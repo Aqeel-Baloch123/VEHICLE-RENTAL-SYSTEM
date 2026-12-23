@@ -1,11 +1,15 @@
 # Vehicle Rental Management System
+
 A Java Swing desktop application for a small vehicle rental shop. The admin can manage the fleet and the customers, rent vehicles out, take them back, and charge a fine for late returns.
 
 Made by **Muhammad Aqeel** as the Semester 3 project for Object-Oriented Programming (Java).
 
+---
+
 ## Features
 
 | Module | What it does |
+| --- | --- |
 | Login | Admin logs in with a username and password. A wrong or empty login shows an error. |
 | Dashboard | Shows total, available and rented vehicles, registered customers, active rentals and total revenue. The numbers update as soon as something changes. |
 | Vehicle Management | Add, update, delete and search cars, bikes and trucks. Each type has its own extra field (seats, engine CC, load in kg). The list can be sorted by ID, brand or rent per day. |
@@ -17,18 +21,24 @@ Made by **Muhammad Aqeel** as the Semester 3 project for Object-Oriented Program
 | Saved data | Vehicles, customers and rentals are saved to text files and loaded again when the app starts. |
 
 ### Business rules
+
 | Vehicle | Rent per day | Fine per extra day |
 | --- | --- | --- |
 | Car | 5000 | 2000 |
 | Bike | 1500 | 500 |
 | Truck | 8000 + 0.1 per kg of load | 3000 |
+
 - A vehicle that is already rented cannot be rented again.
 - A vehicle or customer that appears in the rental records cannot be deleted.
 - Registration numbers and customer CNICs must be unique.
 - Text fields cannot contain commas, because the data files use commas to separate fields.
 
+---
+
 ## How to run
+
 **Requirements:** JDK 17 or newer, and IntelliJ IDEA (Community Edition is fine).
+
 **In IntelliJ**
 1. Clone this repository and open the folder in IntelliJ.
 2. If the classes show errors, right-click the `src` folder and choose **Mark Directory as > Sources Root**.
@@ -39,10 +49,16 @@ Made by **Muhammad Aqeel** as the Semester 3 project for Object-Oriented Program
 javac -d out src\*.java src\models\*.java src\services\*.java src\gui\*.java src\exceptions\*.java
 java -cp out Main
 ```
+
 **Default login**
+
 | Username | Password |
-| `aqeel` | `12345` |
+| --- | --- |
+| `admin` | `12345` |
+
 The data files (`vehicles.txt`, `customers.txt`, `rentals.txt`) and the invoices are created in the project folder the first time something is saved.
+
+---
 
 ## Project structure
 
