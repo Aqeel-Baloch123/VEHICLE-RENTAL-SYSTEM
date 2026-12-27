@@ -26,8 +26,24 @@ public class CustomerService {
         }
         return null;
     }
-    public void updateCustomer(int id,String name,String phone,String cnic,String licenseNumber){
+    public void updateCustomer(int id,String name,String phone,String cnic,String licenseNumber) throws Exception{
         Customer c = findById(id);
+        if(c==null){
+            throw new Exception("Customer Not found");
+        }
+        checkFields(name,phone,cnic,licenseNumber);
+        c.setName(name);
+        c.setPhone(phone);
+        c.setCnic(cnic);
+        c.setLicenseNumber(licenseNumber);
     }
+    private void checkFields(String name,String phone,String cnic,String licenseNumber)throws Exception{
+        if(name.isEmpty()||phone.isEmpty()||cnic.isEmpty()||licenseNumber.isEmpty()){
+            throw new Exception("Please Fill All fields");
+        }
+
+    }
+
+
 
 }
