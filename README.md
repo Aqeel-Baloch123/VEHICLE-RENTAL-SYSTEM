@@ -75,7 +75,7 @@ src/
 │   ├── Truck.java
 │   └── Rental.java
 ├── services/                      # the logic and file handling
-│   ├── AuthService.java
+│   ├── AdminService.java
 │   ├── VehicleService.java
 │   ├── CustomerService.java
 │   ├── RentalService.java
