@@ -5,6 +5,7 @@ import java.util.*;
 
 public class CustomerService {
     private ArrayList<Customer> customers = new ArrayList<>();
+
     public void addCustomer(Customer c){
         customers.add(c);
     }
@@ -42,6 +43,28 @@ public class CustomerService {
             throw new Exception("Please Fill All fields");
         }
 
+    }
+    public void deleteCustomer(int id)throws Exception{
+        Customer c = findById(id);
+        if(c==null){
+            throw new Exception("Customer Not Found");
+        }
+        customers.remove(c);
+    }
+    public ArrayList<Customer> search(String text){
+        ArrayList<Customer> result = new ArrayList<>();
+        for(Customer c : customers){
+            if(c.getName().equals(text)||c.getCnic().equals(text)||c.getPhone().equals(text)){
+                result.add(c);
+            }
+        }
+        return result;
+    }
+    public ArrayList<Customer> getAll(){
+        return customers;
+    }
+    public int countAll(){
+        return customers.size();
     }
 
 
