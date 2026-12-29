@@ -1,5 +1,6 @@
 package models;
-public class Rental {
+
+public class Rental implements Billable {
     private int rentalId;
     private Customer customer;
     private Vehicle vehicle;
@@ -9,11 +10,12 @@ public class Rental {
     private double discount;
     private double fine;
     private boolean returned;
-    static int lastId=0;
+    static int lastId = 0;
 
-    public Rental(){
+    public Rental() {
 
     }
+
     public Rental(int rentalId, Customer customer, Vehicle vehicle, int days, int daysKept, double rent, double discount, double fine, boolean returned) {
         this.rentalId = rentalId;
         this.customer = customer;
@@ -25,7 +27,8 @@ public class Rental {
         this.fine = fine;
         this.returned = returned;
     }
-    public Rental(int rentalId,Customer customer,Vehicle vehicle,int days,double discountPercent){
+
+    public Rental(int rentalId, Customer customer, Vehicle vehicle, int days, double discountPercent) {
         this.rentalId = rentalId;
         this.customer = customer;
         this.vehicle = vehicle;
@@ -35,74 +38,90 @@ public class Rental {
         this.fine = 0;
         this.returned = false;
     }
-    public static void setLastId(int id){
-        lastId=id;
+
+    public static void setLastId(int id) {
+        lastId = id;
     }
-    public void returnVehicle(int daysKept){
-        this.daysKept= daysKept;
-        if(daysKept>days){
-            fine = vehicle.calculateFine(daysKept-days);
-        } else{
-            fine=0;
+
+    public void returnVehicle(int daysKept) {
+        this.daysKept = daysKept;
+        if (daysKept > days) {
+            fine = vehicle.calculateFine(daysKept - days);
+        } else {
+            fine = 0;
         }
         returned = true;
         vehicle.setAvailable(true);
     }
-    public double getRentAfterDiscount(){
+
+    public double getRentAfterDiscount() {
         return rent - discount;
     }
 
-    public double getTotal(){
+    @Override
+    public double getTotal() {
         return rent - discount + fine;
     }
-    public int getRentalId(){
+
+    public int getRentalId() {
         return rentalId;
     }
-    public Customer getCustomer(){
+
+    public Customer getCustomer() {
         return customer;
     }
-    public Vehicle getVehicle(){
+
+    public Vehicle getVehicle() {
         return vehicle;
     }
-    public int getDays(){
+
+    public int getDays() {
         return days;
     }
-    public int getDaysKept(){
+
+    public int getDaysKept() {
         return daysKept;
     }
-    public double getRent(){
+
+    public double getRent() {
         return rent;
     }
-    public double getDiscount(){
+
+    public double getDiscount() {
         return discount;
     }
-    public double getFine(){
+
+    public double getFine() {
         return fine;
     }
-    public boolean isReturned(){
+
+    public boolean isReturned() {
         return returned;
     }
-    public static int getNextId(){
+
+    public static int getNextId() {
         lastId++;
         return lastId;
     }
-    public String getDetails(){
-        String status;
-        if(returned){
-            status= "Returned After "+ daysKept + " days";
-        }else{
-            status= "Still Rented ";
-        }
-        String discountText="";
-        if(discount>0){
-            discountText= "  Discount: "+ discount;
-        }
-         return "Rental " + rentalId + " | " + customer.getName() + " | " + vehicle.getBrand() + " " + vehicle.getModel()
-                + " (" + vehicle.getRegNo() + ") | Booked: " + days + " days | " + status
-                + " | Rent: " + rent + discountText + " | Fine: " + fine + " | Total: " + getTotal();
-    }
+
     @Override
-    public String toString(){
+    public String getDetails() {
+        String text = "Rental " + rentalId + " | " + customer.getName() + " | " + vehicle.getBrand() + " " + vehicle.getModel();
+        text = text + " | Days: " + days;
+        if (returned) {
+            text = text + " | Returned after " + daysKept + " days";
+        } else {
+            text = text + " | Not returned yet";
+        }
+        if (discount > 0) {
+            text = text + " | Discount: " + discount;
+        }
+        text = text + " | Fine: " + fine + " | Total: " + getTotal();
+        return text;
+    }
+
+    @Override
+    public String toString() {
         return rentalId + "," + customer.getId() + "," + vehicle.getId() + "," + days + "," + daysKept + "," + rent + "," + fine + "," + returned + "," + discount;
     }
 

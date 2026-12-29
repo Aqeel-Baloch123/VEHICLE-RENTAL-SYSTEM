@@ -1,6 +1,6 @@
 package models;
 
-abstract public class Vehicle {
+abstract public class Vehicle implements Rentable {
     private int id;
     private String regNo;
     private String brand;
@@ -8,12 +8,12 @@ abstract public class Vehicle {
     private boolean available;
     static int lastId = 0;
 
-    public Vehicle(){
-            regNo = "";
-            brand = "";
-            model = "";
-            available = true;
-        }
+    public Vehicle() {
+        regNo = "";
+        brand = "";
+        model = "";
+        available = true;
+    }
 
     public Vehicle(int id, String regNo, String brand, String model, boolean available) {
         this.id = id;
@@ -22,56 +22,63 @@ abstract public class Vehicle {
         this.model = model;
         this.available = available;
     }
-    public static int getNextId(){
+
+    public static int getNextId() {
         lastId++;
         return lastId;
     }
-    public static void setLastId(int id){
+
+    public static void setLastId(int id) {
         lastId = id;
     }
 
-    public void setId(int id){
-        if(id > 0){
+    public void setId(int id) {
+        if (id > 0) {
             this.id = id;
-        }else{
+        } else {
             System.out.println("Invalid ID");
         }
     }
-    public int getId(){
+
+    public int getId() {
         return id;
     }
 
-    public void setRegNo(String regNo){
-        if(regNo != null){
+    public void setRegNo(String regNo) {
+        if (regNo != null) {
             this.regNo = regNo;
         }
     }
-    public String getRegNo(){
+
+    public String getRegNo() {
         return regNo;
     }
 
-    public void setBrand(String brand){
-        if(brand != null){
+    public void setBrand(String brand) {
+        if (brand != null) {
             this.brand = brand;
         }
     }
-    public String getBrand(){
+
+    public String getBrand() {
         return brand;
     }
 
-    public void setModel(String model){
-        if(model != null){
+    public void setModel(String model) {
+        if (model != null) {
             this.model = model;
         }
     }
-    public String getModel(){
+
+    public String getModel() {
         return model;
     }
 
-    public void setAvailable(boolean available){
+    public void setAvailable(boolean available) {
         this.available = available;
     }
-    public boolean isAvailable(){
+
+    public boolean isAvailable() {
         return available;
     }
 
@@ -81,17 +88,18 @@ abstract public class Vehicle {
 
     abstract public String getType();
 
-    public String getDetails(){
+    public String getDetails() {
         String status;
-        if(available){
+        if (available) {
             status = "Available";
-        }else{
+        } else {
             status = "Rented";
         }
         return "Id: " + id + " | " + getType() + " | " + brand + " " + model + " | Reg: " + regNo + " | " + status;
     }
 
-    public String toString(){
+    @Override
+    public String toString() {
         return getType() + "," + id + "," + regNo + "," + brand + "," + model + "," + available;
     }
 }
