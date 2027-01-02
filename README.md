@@ -127,7 +127,7 @@ src/
 - **Exception handling:** `try`, `catch`, `throw` and `throws`, plus the two custom exceptions. The screens catch errors and show the message in a dialog.
 - **Collections:** `ArrayList<Vehicle>`, `ArrayList<Customer>`, `ArrayList<Rental>`.
 - **Sorting:** a bubble sort in `VehicleService.getSorted()`.
-- **GUI:** Java Swing with `ActionListener` handlers on every button.
+- **gui:** Java Swing with `ActionListener` handlers on every button.
 
 ---
 
