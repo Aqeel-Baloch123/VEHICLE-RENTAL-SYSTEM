@@ -54,7 +54,7 @@ java -cp out Main
 
 | Username | Password |
 | --- | --- |
-| `admin` | `12345` |
+| `aqeel` | `12345` |
 
 The data files (`vehicles.txt`, `customers.txt`, `rentals.txt`) and the invoices are created in the project folder the first time something is saved.
 
@@ -69,11 +69,13 @@ src/
 │   ├── Person.java
 │   ├── Customer.java
 │   ├── Admin.java
-│   ├── Vehicle.java               # abstract
+│   ├── Vehicle.java               # abstract, implements Rentable
 │   ├── Car.java
 │   ├── Bike.java
 │   ├── Truck.java
-│   └── Rental.java
+│   ├── Rental.java                # implements Billable
+│   ├── Rentable.java              # interface
+│   └── Billable.java              # interface
 ├── services/                      # the logic and file handling
 │   ├── AdminService.java
 │   ├── VehicleService.java
@@ -114,28 +116,4 @@ src/
 - `VehicleService.updateVehicle()` and the file loader use casting, for example `((Bike) v).setEngineCC(extra)`.
 
 ### Abstraction
-- `Vehicle` is an abstract class. It declares the abstract methods `calculateRent(int days)`, `calculateFine(int extraDays)` and `getType()`. Each child class provides its own formula and hides the details.
-
----
-
-## Other concepts used
-
-- **Static members:** `Vehicle`, `Customer` and `Rental` each have a static `lastId` with `getNextId()` and `setLastId()` to create unique IDs.
-- **Constructors:** default and parameterized constructors in every model class. `Rental` has two constructors, one for a new rental and one for loading from a file. `CustomerService.addCustomer(...)` is overloaded.
-- **Association and composition:** a `Rental` holds a `Customer` and a `Vehicle`. The services keep the objects in `ArrayList`s.
-- **File handling:** `FileHandler` uses `BufferedWriter`/`FileWriter` and `BufferedReader`/`FileReader` to save and load the data and to write invoices.
-- **Exception handling:** `try`, `catch`, `throw` and `throws`, plus the two custom exceptions. The screens catch errors and show the message in a dialog.
-- **Collections:** `ArrayList<Vehicle>`, `ArrayList<Customer>`, `ArrayList<Rental>`.
-- **Sorting:** a bubble sort in `VehicleService.getSorted()`.
-- **gui:** Java Swing with `ActionListener` handlers on every button.
-
----
-
-## Demo workflow
-
-1. Run the app and log in with `admin` / `12345`.
-2. Open **Manage Vehicles** and add a vehicle.
-3. Open **Manage Customers** and register a customer.
-4. Open **Rent / Return**, rent the vehicle to the customer, and check that the available count on the dashboard goes down.
-5. Return it late. The fine is calculated, an invoice file is saved, and the vehicle is available again.
-6. Open **Rental Records** and search for the completed rental.
+- `Vehicle` is an abstract class. It declares the abstract methods `calculateRent(int days)`, `calculateFine(int
